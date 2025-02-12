@@ -1,13 +1,38 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Button } from '../UI/Button';
 import { supabase } from '../../services/supabase';
+
+function NavLink({ to, children }: { to: string; children: React.ReactNode }) {
+  const location = useLocation();
+  const isActive = location.pathname === to || location.pathname.startsWith(`${to}/`);
+
+  return (
+    <Link
+      to={to}
+      className={`text-sm font-medium transition-colors ${
+        isActive
+          ? 'text-blue-600 hover:text-blue-700'
+          : 'text-gray-600 hover:text-gray-900'
+      }`}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export function AuthenticatedLayout() {
   return (
     <div className="min-h-screen bg-gray-50 p-4">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <header className="flex justify-between items-center mb-8">
-          <h1 className="text-2xl font-bold">Matrix Mingle</h1>
+          <div className="flex items-center gap-8">
+            <h1 className="text-2xl font-bold">Matrix Mingle</h1>
+            <nav className="flex gap-6">
+              <NavLink to="/chat">Chat</NavLink>
+              <NavLink to="/companions">Companions</NavLink>
+              <NavLink to="/companions/new">Create Companion</NavLink>
+            </nav>
+          </div>
           <Button
             variant="outline"
             onClick={() => supabase.auth.signOut()}

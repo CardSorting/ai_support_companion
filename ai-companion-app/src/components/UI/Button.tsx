@@ -1,7 +1,8 @@
 import { ButtonHTMLAttributes, ReactNode } from 'react';
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline';
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'outline' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
   isLoading?: boolean;
 }
@@ -14,16 +15,26 @@ export const Button = ({
   disabled,
   ...props
 }: ButtonProps) => {
-  const baseClasses = 'btn';
-  const variantClasses = {
-    primary: 'btn-primary',
-    secondary: 'bg-gray-600 text-white hover:bg-gray-700',
-    outline: 'border border-gray-300 hover:bg-gray-50'
+  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-md transition-colors';
+  
+  const sizeClasses = {
+    sm: 'px-2.5 py-1.5 text-xs',
+    md: 'px-4 py-2 text-sm',
+    lg: 'px-6 py-3 text-base'
   };
+
+  const variantClasses = {
+    primary: 'bg-blue-600 text-white hover:bg-blue-700',
+    secondary: 'bg-gray-600 text-white hover:bg-gray-700',
+    outline: 'border border-gray-300 text-gray-700 hover:bg-gray-50',
+    danger: 'bg-red-600 text-white hover:bg-red-700'
+  };
+
+  const size = props.size || 'md';
 
   return (
     <button
-      className={`${baseClasses} ${variantClasses[variant]} ${className} ${
+      className={`${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className} ${
         disabled || isLoading ? 'opacity-50 cursor-not-allowed' : ''
       }`}
       disabled={disabled || isLoading}
