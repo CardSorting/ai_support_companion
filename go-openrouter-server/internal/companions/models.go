@@ -34,16 +34,32 @@ func (c *Companion) PersonalityTraitsFromJSON(data string) error {
 // Validate ensures the companion data is valid
 func (c *Companion) Validate() error {
 	if c.Name == "" {
-		return &ValidationError{Field: "name", Message: "name is required"}
+		return &ValidationError{Field: "name", Message: "Name is required"}
+	}
+	if len(c.Name) < 2 {
+		return &ValidationError{Field: "name", Message: "Name must be at least 2 characters long"}
 	}
 	if len(c.PersonalityTraits) == 0 {
-		return &ValidationError{Field: "personality_traits", Message: "at least one personality trait is required"}
+		return &ValidationError{Field: "personality_traits", Message: "At least one personality trait is required"}
 	}
 	if c.Model == "" {
-		return &ValidationError{Field: "model", Message: "model is required"}
+		return &ValidationError{Field: "model", Message: "Model is required"}
 	}
 	if c.Instructions == "" {
-		return &ValidationError{Field: "instructions", Message: "instructions are required"}
+		return &ValidationError{Field: "instructions", Message: "Instructions are required"}
+	}
+	if len(c.Instructions) < 50 {
+		return &ValidationError{Field: "instructions", Message: "Instructions must be at least 50 characters long"}
+	}
+	// Add max length validations for security
+	if len(c.Name) > 100 {
+		return &ValidationError{Field: "name", Message: "Name cannot exceed 100 characters"}
+	}
+	if len(c.Instructions) > 2000 {
+		return &ValidationError{Field: "instructions", Message: "Instructions cannot exceed 2000 characters"}
+	}
+	if len(c.Description) > 500 {
+		return &ValidationError{Field: "description", Message: "Description cannot exceed 500 characters"}
 	}
 	return nil
 }
