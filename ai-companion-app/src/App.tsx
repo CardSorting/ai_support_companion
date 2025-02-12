@@ -7,6 +7,7 @@ import { ChatPage } from './components/Chat/ChatPage';
 import { AuthCallback } from './components/Auth/AuthCallback';
 import { AuthenticatedLayout } from './components/Layout/AuthenticatedLayout';
 import { CompanionsPage } from './features/companions/pages/CompanionsPage';
+import { CreateCompanionPage } from './features/companions/pages/CreateCompanionPage';
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -53,7 +54,7 @@ function App() {
         >
           <Route path="/chat" element={<ChatPage />} />
           <Route path="/companions" element={<CompanionsPage />} />
-          <Route path="/companions/new" element={<Navigate to="/companions" replace />} /> {/* TODO: Create CompanionForm */}
+          <Route path="/companions/new" element={<CreateCompanionPage />} />
           <Route path="/companions/:id/edit" element={<Navigate to="/companions" replace />} /> {/* TODO: Create CompanionForm */}
         </Route>
       </Routes>
