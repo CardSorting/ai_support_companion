@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react';
 import { User } from '@supabase/supabase-js';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { supabase } from './services/supabase';
-import { Button } from './components/UI/Button';
 import { LandingPage } from './components/LandingPage/LandingPage';
+import { ChatPage } from './components/Chat/ChatPage';
+import { AuthCallback } from './components/Auth/AuthCallback';
+import { AuthenticatedLayout } from './components/Layout/AuthenticatedLayout';
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     // Check active sessions and sets the user
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
+      setIsLoading(false);
     });
 
     // Listen for changes on auth state (sign in, sign out, etc.)
@@ -23,30 +28,33 @@ function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  if (user) {
+  if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 p-4">
-        <div className="max-w-4xl mx-auto">
-          <header className="flex justify-between items-center mb-8">
-            <h1 className="text-2xl font-bold">Matrix Mingle</h1>
-            <Button
-              variant="outline"
-              onClick={() => supabase.auth.signOut()}
-            >
-              Sign Out
-            </Button>
-          </header>
-          <main>
-            {/* Companion and conversation components will go here */}
-            <p className="text-gray-600">Welcome, {user.email}</p>
-          </main>
-        </div>
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-pulse text-gray-600">Loading...</div>
       </div>
     );
   }
 
-  // Show landing page for non-authenticated users
-  return <LandingPage />;
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Public routes */}
+        <Route
+          path="/"
+          element={user ? <Navigate to="/chat" replace /> : <LandingPage />}
+        />
+        <Route path="/auth/callback" element={<AuthCallback />} />
+
+        {/* Protected routes */}
+        <Route
+          element={user ? <AuthenticatedLayout /> : <Navigate to="/" replace />}
+        >
+          <Route path="/chat" element={<ChatPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;
