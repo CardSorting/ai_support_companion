@@ -3,10 +3,13 @@ import {
   CompanionFormData,
   CreateCompanionRequest,
   UpdateCompanionRequest,
-  CompanionFilters,
   CompanionValidationError,
   CompanionUpdateFields
 } from '../types/companion.types';
+import {
+  FilterState,
+  CompanionQueryResult
+} from '../types/filters';
 import { companionApi } from '../api/companionApi';
 
 export class CompanionService {
@@ -112,7 +115,7 @@ export class CompanionService {
     return companionApi.fetchCompanion(id);
   }
 
-  async listCompanions(filters?: CompanionFilters): Promise<Companion[]> {
+  async listCompanions(filters?: FilterState): Promise<CompanionQueryResult> {
     return companionApi.fetchCompanions(filters);
   }
 

@@ -3,16 +3,29 @@ import { Link } from 'react-router-dom';
 import { Button } from '../../../../components/UI/Button';
 import { CompanionCard } from './CompanionCard';
 import { useCompanionList } from './hooks/useCompanionList';
+import { FilterSidebar } from '../FilterSidebar/FilterSidebar';
+import { SortControls } from '../SortControls/SortControls';
+import { PaginationControls } from '../PaginationControls/PaginationControls';
+import { ResetFilters } from '../ResetFilters/ResetFilters';
+import { useFiltersContext } from '../../context/FiltersContext';
 
 export const CompanionList = memo(function CompanionList() {
+  const {
+    filters,
+    toggleCategory,
+    updateSort,
+    updatePage
+  } = useFiltersContext();
+
   const {
     companions,
     isLoading,
     error,
+    pagination,
     deleteInProgress,
     handleEdit,
     handleDelete
-  } = useCompanionList();
+  } = useCompanionList(filters);
 
   if (isLoading) {
     return (
@@ -33,7 +46,7 @@ export const CompanionList = memo(function CompanionList() {
     );
   }
 
-  if (companions.length === 0) {
+  if (companions.length === 0 && filters.categories.length === 0) {
     return (
       <div className="text-center py-12">
         <h3 className="text-lg font-medium text-gray-900 mb-2">
@@ -50,21 +63,51 @@ export const CompanionList = memo(function CompanionList() {
   }
 
   return (
-    <div>
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">This is an array of public and personal companions</h2>
-      </div>
+    <div className="flex">
+      <FilterSidebar
+        selectedCategories={filters.categories}
+        onCategoryToggle={toggleCategory}
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {companions.map((companion) => (
-          <CompanionCard
-            key={companion.id}
-            companion={companion}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
-            isDeleting={deleteInProgress === companion.id}
+      <div className="flex-1 pl-8">
+        <div className="flex justify-between items-center mb-6">
+          <div className="flex items-center">
+            <h2 className="text-2xl font-bold text-gray-900">AI Companions</h2>
+            <ResetFilters />
+          </div>
+          <SortControls
+            sortBy={filters.sortBy}
+            sortOrder={filters.sortOrder}
+            onSortChange={updateSort}
           />
-        ))}
+        </div>
+
+        {companions.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500">
+              No companions found matching the selected filters
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {companions.map((companion) => (
+                <CompanionCard
+                  key={companion.id}
+                  companion={companion}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                  isDeleting={deleteInProgress === companion.id}
+                />
+              ))}
+            </div>
+
+            <PaginationControls
+              pagination={pagination}
+              onPageChange={updatePage}
+            />
+          </>
+        )}
       </div>
     </div>
   );

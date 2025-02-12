@@ -1,21 +1,29 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Companion, CompanionFilters } from '../../../types/companion.types';
+import { Companion } from '../../../types/companion.types';
+import { FilterState, PaginationState } from '../../../types/filters';
 import { companionService } from '../../../services/companionService';
 
-export function useCompanionList() {
+export function useCompanionList(filters: FilterState) {
   const navigate = useNavigate();
   const [companions, setCompanions] = useState<Companion[]>([]);
+  const [pagination, setPagination] = useState<PaginationState>({
+    currentPage: filters.page,
+    totalPages: 0,
+    pageSize: filters.pageSize,
+    totalItems: 0
+  });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [deleteInProgress, setDeleteInProgress] = useState<string | null>(null);
 
-  const fetchCompanions = useCallback(async (filters?: CompanionFilters) => {
+  const fetchCompanions = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
-      const data = await companionService.listCompanions(filters);
-      setCompanions(data || []);
+      const result = await companionService.listCompanions(filters);
+      setCompanions(result.companions);
+      setPagination(result.pagination);
     } catch (err) {
       setCompanions([]);
       setError('Failed to load companions');
@@ -23,7 +31,7 @@ export function useCompanionList() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [filters]);
 
   const handleEdit = useCallback((id: string) => {
     navigate(`/companions/${id}/edit`);
@@ -48,11 +56,11 @@ export function useCompanionList() {
 
   return {
     companions,
+    pagination,
     isLoading,
     error,
     deleteInProgress,
     handleEdit,
-    handleDelete,
-    refetch: fetchCompanions
+    handleDelete
   };
 }

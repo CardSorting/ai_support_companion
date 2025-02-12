@@ -2,9 +2,13 @@ import axios, { AxiosError } from 'axios';
 import { 
   Companion,
   CreateCompanionRequest,
-  UpdateCompanionRequest,
-  CompanionFilters 
+  UpdateCompanionRequest
 } from '../types/companion.types';
+import {
+  FilterState,
+  CompanionQueryResult,
+  DEFAULT_PAGE_SIZE
+} from '../types/filters';
 import { ApiErrorResponse, ApiResponse } from './types';
 import { transformKeysToCamelCase, transformKeysToSnakeCase, toSnakeCase, toCamelCase } from '../utils/transformers';
 
@@ -38,18 +42,53 @@ export class CompanionApi {
     throw error;
   }
 
-  async fetchCompanions(filters?: CompanionFilters): Promise<Companion[]> {
+  async fetchCompanions(filters?: FilterState): Promise<CompanionQueryResult> {
     try {
       const params = new URLSearchParams();
-      if (filters?.searchTerm) params.append('search', filters.searchTerm);
-      if (filters?.sortBy) params.append('sort_by', toSnakeCase(filters.sortBy));
-      if (filters?.sortOrder) params.append('sort_order', filters.sortOrder);
+      if (filters?.categories?.length) {
+        params.append('categories', filters.categories.join(','));
+      }
+      if (filters?.sortBy) {
+        params.append('sort_by', toSnakeCase(filters.sortBy));
+      }
+      if (filters?.sortOrder) {
+        params.append('sort_order', filters.sortOrder);
+      }
+      if (filters?.page) {
+        params.append('page', filters.page.toString());
+      }
+      if (filters?.pageSize) {
+        params.append('page_size', filters.pageSize.toString());
+      }
 
-      const response = await axios.get<ApiResponse<Companion[]>>(`${this.baseUrl}/companions`, { params });
-      return response.data.data.map(companion => transformKeysToCamelCase(companion) as Companion);
+      const response = await axios.get<ApiResponse<{
+        companions: Companion[];
+        total: number;
+      }>>(`${this.baseUrl}/companions`, { params });
+
+      const { companions, total } = response.data.data;
+      const totalPages = Math.ceil(total / (filters?.pageSize || DEFAULT_PAGE_SIZE));
+
+      return {
+        companions: companions.map(companion => transformKeysToCamelCase(companion) as Companion),
+        pagination: {
+          currentPage: filters?.page || 1,
+          totalPages,
+          pageSize: filters?.pageSize || DEFAULT_PAGE_SIZE,
+          totalItems: total
+        }
+      };
     } catch (error) {
       console.error('Error fetching companions:', error);
-      return []; // Return empty array on error instead of throwing
+      return {
+        companions: [],
+        pagination: {
+          currentPage: 1,
+          totalPages: 0,
+          pageSize: DEFAULT_PAGE_SIZE,
+          totalItems: 0
+        }
+      };
     }
   }
 
