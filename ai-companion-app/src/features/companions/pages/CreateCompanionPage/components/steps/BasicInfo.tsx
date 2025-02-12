@@ -35,14 +35,19 @@ export const BasicInfo: React.FC<BasicInfoProps> = ({
       <div className="space-y-6">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Profile Image
+            Profile Images
           </label>
+          <p className="text-sm text-gray-500 mb-4">
+            Upload a main profile image and optionally a custom thumbnail that will be displayed in the companion list (40x40).
+            If no thumbnail is provided, the main image will be used.
+          </p>
           <ImageUpload
             onImageUpload={(imageUrl, thumbnailUrl) => {
               onChange('imageUrl', imageUrl);
               onChange('imageUrlThumbnail', thumbnailUrl);
             }}
             defaultImage={formData.imageUrl}
+            defaultThumbnail={formData.imageUrlThumbnail}
             className="max-w-md"
           />
           {getError('imageUrl') && (
