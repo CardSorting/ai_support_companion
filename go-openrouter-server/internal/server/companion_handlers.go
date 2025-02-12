@@ -2,6 +2,8 @@ package server
 
 import (
 	"encoding/json"
+	"fmt"
+	"log"
 	"net/http"
 
 	"go-openrouter-server/internal/companions"
@@ -80,14 +82,19 @@ func (h *companionHandlers) handleListCompanions() http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		companions, err := h.service.ListCompanions(r.Context())
 		if err != nil {
-			http.Error(w, "internal server error", http.StatusInternalServerError)
+			log.Printf("Error listing companions: %v", err)
+			http.Error(w, fmt.Sprintf("Error listing companions: %v", err), http.StatusInternalServerError)
 			return
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]interface{}{
+		if err := json.NewEncoder(w).Encode(map[string]interface{}{
 			"data": companions,
-		})
+		}); err != nil {
+			log.Printf("Error encoding companions response: %v", err)
+			http.Error(w, "Error encoding response", http.StatusInternalServerError)
+			return
+		}
 	}
 }
 

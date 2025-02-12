@@ -67,8 +67,14 @@ CREATE TABLE IF NOT EXISTS companions (
     model VARCHAR(255) NOT NULL,
     instructions TEXT NOT NULL,
     description TEXT,
+    image_url TEXT,
+    image_url_thumbnail TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    creator_id TEXT NOT NULL,
+    creator_name TEXT,
+    visibility VARCHAR(50) DEFAULT 'public',
+    category VARCHAR(50) NOT NULL
 );
 
 CREATE OR REPLACE FUNCTION update_updated_at()
@@ -102,23 +108,36 @@ func (s *PostgresStore) Create(ctx context.Context, companion *Companion) error 
 	}
 
 	query := `
-INSERT INTO companions (name, personality_traits, model, instructions, description)
-VALUES ($1, $2, $3, $4, $5)
+INSERT INTO companions (
+    name, personality_traits, model, instructions, description,
+    image_url, image_url_thumbnail, creator_id, creator_name,
+    visibility, category
+)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
 RETURNING id, created_at, updated_at`
 
 	return s.pool.QueryRow(ctx, query,
 		companion.Name,
 		traitsJSON,
-		s.config.Model, // Always use the fixed model from config
+		companion.Model,
 		companion.Instructions,
 		companion.Description,
+		companion.ImageURL,
+		companion.ImageURLThumbnail,
+		companion.CreatorID,
+		companion.CreatorName,
+		companion.Visibility,
+		companion.Category,
 	).Scan(&companion.ID, &companion.CreatedAt, &companion.UpdatedAt)
 }
 
 // Get retrieves a companion by ID
 func (s *PostgresStore) Get(ctx context.Context, id string) (*Companion, error) {
 	query := `
-SELECT id, name, personality_traits, model, instructions, description, created_at, updated_at
+SELECT 
+    id, name, personality_traits, model, instructions, description,
+    image_url, image_url_thumbnail, created_at, updated_at,
+    creator_id, creator_name, visibility, category
 FROM companions
 WHERE id = $1`
 
@@ -132,8 +151,14 @@ WHERE id = $1`
 		&companion.Model,
 		&companion.Instructions,
 		&companion.Description,
+		&companion.ImageURL,
+		&companion.ImageURLThumbnail,
 		&companion.CreatedAt,
 		&companion.UpdatedAt,
+		&companion.CreatorID,
+		&companion.CreatorName,
+		&companion.Visibility,
+		&companion.Category,
 	)
 
 	if err != nil {
@@ -153,7 +178,10 @@ WHERE id = $1`
 // List retrieves all companions
 func (s *PostgresStore) List(ctx context.Context) ([]*Companion, error) {
 	query := `
-SELECT id, name, personality_traits, model, instructions, description, created_at, updated_at
+SELECT 
+    id, name, personality_traits, model, instructions, description,
+    image_url, image_url_thumbnail, created_at, updated_at,
+    creator_id, creator_name, visibility, category
 FROM companions
 ORDER BY created_at DESC`
 
@@ -175,8 +203,14 @@ ORDER BY created_at DESC`
 			&companion.Model,
 			&companion.Instructions,
 			&companion.Description,
+			&companion.ImageURL,
+			&companion.ImageURLThumbnail,
 			&companion.CreatedAt,
 			&companion.UpdatedAt,
+			&companion.CreatorID,
+			&companion.CreatorName,
+			&companion.Visibility,
+			&companion.Category,
 		)
 		if err != nil {
 			return nil, err
@@ -209,16 +243,23 @@ func (s *PostgresStore) Update(ctx context.Context, companion *Companion) error 
 
 	query := `
 UPDATE companions
-SET name = $1, personality_traits = $2, model = $3, instructions = $4, description = $5
-WHERE id = $6
+SET name = $1, personality_traits = $2, model = $3, instructions = $4, description = $5,
+    image_url = $6, image_url_thumbnail = $7, creator_name = $8, visibility = $9,
+    category = $10
+WHERE id = $11
 RETURNING updated_at`
 
 	result, err := s.pool.Exec(ctx, query,
 		companion.Name,
 		traitsJSON,
-		s.config.Model, // Always use the fixed model from config
+		companion.Model,
 		companion.Instructions,
 		companion.Description,
+		companion.ImageURL,
+		companion.ImageURLThumbnail,
+		companion.CreatorName,
+		companion.Visibility,
+		companion.Category,
 		companion.ID,
 	)
 
