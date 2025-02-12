@@ -1,6 +1,15 @@
+import { useState } from 'react';
 import { Button } from '../UI/Button';
+import { AuthModal } from './AuthModal';
 
 export const Header = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
+
+  const openModal = (mode: 'login' | 'signup') => {
+    setAuthMode(mode);
+    setIsModalOpen(true);
+  };
   return (
     <header className="bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,13 +34,25 @@ export const Header = () => {
           
           {/* CTA Buttons */}
           <div className="flex items-center space-x-4">
-            <Button variant="outline">
+            <Button 
+              variant="outline"
+              onClick={() => openModal('login')}
+            >
               Log In
             </Button>
-            <Button>
+            <Button
+              onClick={() => openModal('signup')}
+            >
               Sign Up Free
             </Button>
           </div>
+
+          {/* Auth Modal */}
+          <AuthModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            mode={authMode}
+          />
         </div>
       </div>
     </header>

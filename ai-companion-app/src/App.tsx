@@ -2,13 +2,10 @@ import { useEffect, useState } from 'react';
 import { User } from '@supabase/supabase-js';
 import { supabase } from './services/supabase';
 import { Button } from './components/UI/Button';
-import { Input } from './components/UI/Input';
 import { LandingPage } from './components/LandingPage/LandingPage';
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
-  const [email, setEmail] = useState('');
-  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     // Check active sessions and sets the user
@@ -25,26 +22,6 @@ function App() {
 
     return () => subscription.unsubscribe();
   }, []);
-
-  const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      setLoading(true);
-      await supabase.auth.signInWithOtp({
-        email,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-      // Show success message
-      alert('Check your email for the login link!');
-    } catch (error) {
-      console.error('Error:', error);
-      alert('Error sending magic link');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (user) {
     return (
