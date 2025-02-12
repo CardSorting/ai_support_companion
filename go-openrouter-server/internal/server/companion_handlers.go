@@ -49,7 +49,9 @@ func (h *companionHandlers) handleCreateCompanion() http.HandlerFunc {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
-		json.NewEncoder(w).Encode(companion)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"data": companion,
+		})
 	}
 }
 
@@ -64,7 +66,9 @@ func (h *companionHandlers) handleGetCompanion() http.HandlerFunc {
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(companion)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"data": companion,
+		})
 	}
 }
 
@@ -78,7 +82,9 @@ func (h *companionHandlers) handleListCompanions() http.HandlerFunc {
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(companions)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"data": companions,
+		})
 	}
 }
 
@@ -103,7 +109,9 @@ func (h *companionHandlers) handleUpdateCompanion() http.HandlerFunc {
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(companion)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"data": companion,
+		})
 	}
 }
 

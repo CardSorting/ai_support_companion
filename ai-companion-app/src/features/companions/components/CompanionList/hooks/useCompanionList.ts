@@ -15,8 +15,9 @@ export function useCompanionList() {
       setIsLoading(true);
       setError(null);
       const data = await companionService.listCompanions(filters);
-      setCompanions(data);
+      setCompanions(data || []);
     } catch (err) {
+      setCompanions([]);
       setError('Failed to load companions');
       console.error('Error fetching companions:', err);
     } finally {

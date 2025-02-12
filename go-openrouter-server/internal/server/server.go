@@ -10,6 +10,7 @@ import (
 	"go-openrouter-server/internal/openrouter"
 
 	"github.com/gorilla/mux"
+	"github.com/rs/cors"
 )
 
 // Server represents the HTTP server
@@ -83,6 +84,15 @@ func (s *Server) setupRoutes() {
 	s.companionHandlers.registerRoutes(api)
 
 	// Add middleware
+	corsMiddleware := cors.New(cors.Options{
+		AllowedOrigins:   []string{"http://localhost:5173"},
+		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Content-Type", "Authorization", "Accept"},
+		AllowCredentials: true,
+		Debug:            true,
+	})
+
+	s.router.Use(corsMiddleware.Handler)
 	s.router.Use(s.loggingMiddleware)
 	s.router.Use(s.recoveryMiddleware)
 }
