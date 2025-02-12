@@ -50,7 +50,8 @@ export class CompanionApi {
       const response = await axios.get<ApiResponse<Companion[]>>(`${this.baseUrl}/companions`, { params });
       return response.data.data.map(companion => transformKeysToCamelCase(companion) as Companion);
     } catch (error) {
-      this.handleError(error);
+      console.error('Error fetching companions:', error);
+      return []; // Return empty array on error instead of throwing
     }
   }
 
