@@ -2,7 +2,6 @@ export interface Companion {
   id: string;
   name: string;
   personalityTraits: string[];
-  model: string;
   instructions: string;
   description?: string;
   imageUrl?: string;
@@ -14,7 +13,6 @@ export interface Companion {
 export interface CompanionFormData {
   name: string;
   personalityTraits: string[];
-  model?: string;
   instructions: string;
   description?: string;
   imageUrl?: string;
@@ -25,7 +23,6 @@ export type CreateCompanionRequest = Omit<CompanionFormData, 'id'>;
 export type CompanionUpdateFields = {
   name?: string;
   personalityTraits?: string[];
-  model?: string;
   instructions?: string;
   description?: string;
 };

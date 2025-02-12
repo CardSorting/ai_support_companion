@@ -8,8 +8,6 @@ import {
 import { ApiErrorResponse, ApiResponse } from './types';
 import { transformKeysToCamelCase, transformKeysToSnakeCase, toSnakeCase, toCamelCase } from '../utils/transformers';
 
-const DEFAULT_MODEL = "sophosympatheia/rogue-rose-103b-v0.2:free";
-
 const API_BASE_URL = `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'}/api/v1`;
 
 class CompanionApiError extends Error {
@@ -66,10 +64,7 @@ export class CompanionApi {
 
   async createCompanion(data: CreateCompanionRequest): Promise<Companion> {
     try {
-      const requestData = transformKeysToSnakeCase({
-        ...data,
-        model: data.model || DEFAULT_MODEL
-      });
+      const requestData = transformKeysToSnakeCase(data);
 
       const response = await axios.post<ApiResponse<Companion>>(`${this.baseUrl}/companions`, requestData);
       return transformKeysToCamelCase(response.data.data) as Companion;

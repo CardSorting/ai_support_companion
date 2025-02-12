@@ -8,8 +8,14 @@ import (
 	"github.com/joho/godotenv"
 )
 
+const (
+	// DefaultModel is the fixed model used for all chat completions
+	DefaultModel = "sophosympatheia/rogue-rose-103b-v0.2:free"
+)
+
 // Config holds all configuration for the application
 type Config struct {
+	Model            string
 	OpenRouterAPIKey string
 	ServerPort       string
 	ServerHost       string
@@ -50,6 +56,7 @@ func New() (*Config, error) {
 	}
 
 	return &Config{
+		Model:            DefaultModel,
 		OpenRouterAPIKey: apiKey,
 		ServerPort:       port,
 		ServerHost:       host,

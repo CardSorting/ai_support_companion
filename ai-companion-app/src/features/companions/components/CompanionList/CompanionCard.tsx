@@ -20,7 +20,6 @@ export const CompanionCard = memo(function CompanionCard({
             />
           </div>
           <h3 className="text-lg font-semibold text-gray-900">{companion.name}</h3>
-          <p className="text-sm text-gray-500 mt-1">{companion.model}</p>
         </div>
         <CompanionCardActions
           onEdit={() => onEdit(companion.id)}

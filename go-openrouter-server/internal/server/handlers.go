@@ -27,8 +27,8 @@ func (s *Server) handleChatCompletions() http.HandlerFunc {
 				return
 			}
 
-			// Set the model from the companion
-			req.Model = companion.Model
+			// Set the fixed model from config
+			req.Model = s.config.Model
 
 			// Add system message with companion instructions
 			systemMsg := openrouter.Message{
@@ -81,8 +81,8 @@ func (s *Server) handleStreamChatCompletions() http.HandlerFunc {
 				return
 			}
 
-			// Set the model from the companion
-			req.Model = companion.Model
+			// Set the fixed model from config
+			req.Model = s.config.Model
 
 			// Add system message with companion instructions
 			systemMsg := openrouter.Message{

@@ -28,7 +28,7 @@ func New(cfg *config.Config) (*Server, error) {
 	client := openrouter.NewClient(cfg.OpenRouterAPIKey)
 
 	// Initialize PostgreSQL store
-	store, err := companions.NewPostgresStore(context.Background(), cfg.SupabaseURL)
+	store, err := companions.NewPostgresStore(context.Background(), cfg.SupabaseURL, cfg)
 	if err != nil {
 		return nil, fmt.Errorf("failed to initialize companion store: %w", err)
 	}

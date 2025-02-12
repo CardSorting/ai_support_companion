@@ -36,8 +36,7 @@ export class CompanionService {
       name: data.name.trim(),
       personalityTraits: data.personalityTraits.map(trait => trait.trim()),
       instructions: data.instructions.trim(),
-      description: data.description?.trim(),
-      model: data.model || 'sophosympatheia/rogue-rose-103b-v0.2:free' // Default model
+      description: data.description?.trim()
     };
   }
 
@@ -59,10 +58,6 @@ export class CompanionService {
     if (data.description !== undefined) {
       updateFields.description = data.description.trim();
     }
-    if (data.model !== undefined) {
-      updateFields.model = data.model;
-    }
-
     return {
       id,
       ...updateFields

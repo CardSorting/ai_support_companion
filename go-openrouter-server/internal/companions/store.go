@@ -5,6 +5,8 @@ import (
 	"errors"
 	"fmt"
 
+	"go-openrouter-server/internal/config"
+
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -21,11 +23,12 @@ type Store interface {
 
 // PostgresStore implements the Store interface using PostgreSQL
 type PostgresStore struct {
-	pool *pgxpool.Pool
+	pool   *pgxpool.Pool
+	config *config.Config
 }
 
 // NewPostgresStore creates a new PostgreSQL store instance
-func NewPostgresStore(ctx context.Context, url string) (*PostgresStore, error) {
+func NewPostgresStore(ctx context.Context, url string, cfg *config.Config) (*PostgresStore, error) {
 	config, err := pgxpool.ParseConfig(url)
 	if err != nil {
 		return nil, fmt.Errorf("error parsing database URL: %w", err)
@@ -41,7 +44,10 @@ func NewPostgresStore(ctx context.Context, url string) (*PostgresStore, error) {
 		return nil, fmt.Errorf("error connecting to the database: %w", err)
 	}
 
-	store := &PostgresStore{pool: pool}
+	store := &PostgresStore{
+		pool:   pool,
+		config: cfg,
+	}
 
 	// Initialize the database schema
 	if err := store.initSchema(ctx); err != nil {
@@ -103,7 +109,7 @@ RETURNING id, created_at, updated_at`
 	return s.pool.QueryRow(ctx, query,
 		companion.Name,
 		traitsJSON,
-		companion.Model,
+		s.config.Model, // Always use the fixed model from config
 		companion.Instructions,
 		companion.Description,
 	).Scan(&companion.ID, &companion.CreatedAt, &companion.UpdatedAt)
@@ -210,7 +216,7 @@ RETURNING updated_at`
 	result, err := s.pool.Exec(ctx, query,
 		companion.Name,
 		traitsJSON,
-		companion.Model,
+		s.config.Model, // Always use the fixed model from config
 		companion.Instructions,
 		companion.Description,
 		companion.ID,

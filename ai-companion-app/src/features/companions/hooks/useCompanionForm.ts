@@ -19,14 +19,13 @@ const INITIAL_FORM_DATA: CompanionFormData = {
   personalityTraits: [],
   instructions: '',
   description: '',
-  model: 'gpt-3.5-turbo',
 };
 
 const STEPS_FIELDS: Record<number, Array<keyof CompanionFormData>> = {
   0: [], // Template selection step (no validation required)
   1: ['name', 'description'],
   2: ['personalityTraits'],
-  3: ['instructions', 'model'],
+  3: ['instructions'],
 };
 
 export const useCompanionForm = (): UseCompanionForm => {

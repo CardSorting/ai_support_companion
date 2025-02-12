@@ -4,7 +4,7 @@ import { InstructionSection } from '../../../../components/Instructions/Instruct
 import { instructionSections, formatInstructions } from '../../../../data/instructionTemplates';
 
 interface InstructionsProps {
-  formData: Pick<CompanionFormData, 'instructions' | 'model'>;
+  formData: Pick<CompanionFormData, 'instructions'>;
   errors: CompanionValidationError[];
   onChange: (field: keyof CompanionFormData, value: string) => void;
 }
@@ -101,22 +101,6 @@ export const Instructions: React.FC<InstructionsProps> = ({
         </div>
       </div>
 
-      <div className="mt-6">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Model
-        </label>
-        <select
-          value={formData.model}
-          onChange={(e) => onChange('model', e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
-          <option value="gpt-3.5-turbo">GPT-3.5 Turbo (Balanced)</option>
-          <option value="gpt-4">GPT-4 (Most Capable)</option>
-        </select>
-        <p className="mt-1 text-sm text-gray-500">
-          Choose the AI model that will power your companion. GPT-4 is more capable but may be slower and more expensive.
-        </p>
-      </div>
     </div>
   );
 };

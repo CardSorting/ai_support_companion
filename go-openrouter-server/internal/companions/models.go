@@ -51,9 +51,6 @@ func (c *Companion) Validate() error {
 	if len(c.PersonalityTraits) == 0 {
 		return &ValidationError{Field: "personality_traits", Message: "At least one personality trait is required"}
 	}
-	if c.Model == "" {
-		return &ValidationError{Field: "model", Message: "Model is required"}
-	}
 	if c.Instructions == "" {
 		return &ValidationError{Field: "instructions", Message: "Instructions are required"}
 	}
