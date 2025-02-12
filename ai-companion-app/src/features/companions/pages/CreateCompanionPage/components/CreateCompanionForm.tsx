@@ -6,9 +6,15 @@ import { StepIndicator } from './StepIndicator';
 import { BasicInfo } from './steps/BasicInfo';
 import { Personality } from './steps/Personality';
 import { Instructions } from './steps/Instructions';
+import { TemplateSelection } from './steps/TemplateSelection';
 import { Button } from '../../../../../components/UI/Button';
+import { CompanionTemplate } from '../../../data/companionTemplates';
 
 const FORM_STEPS = [
+  {
+    title: 'Template',
+    description: 'Choose a starting point',
+  },
   {
     title: 'Basic Info',
     description: 'Name and description',
@@ -49,9 +55,28 @@ export const CreateCompanionForm: React.FC = () => {
     }
   };
 
+  const handleTemplateSelect = (template: CompanionTemplate) => {
+    // Pre-fill form with template data
+    handleChange('name', template.name);
+    handleChange('description', template.description);
+    handleChange('personalityTraits', template.personalityTraits);
+    handleChange('instructions', template.baseInstructions);
+    if (template.imageUrl) {
+      handleChange('imageUrl', template.imageUrl);
+    }
+    handleNextStep();
+  };
+
   const renderStep = () => {
     switch (currentStep) {
       case 0:
+        return (
+          <TemplateSelection
+            onSelectTemplate={handleTemplateSelect}
+            onSkipTemplate={handleNextStep}
+          />
+        );
+      case 1:
         return (
           <BasicInfo
             formData={formData}
@@ -59,7 +84,7 @@ export const CreateCompanionForm: React.FC = () => {
             onChange={handleChange}
           />
         );
-      case 1:
+      case 2:
         return (
           <Personality
             formData={formData}
@@ -67,7 +92,7 @@ export const CreateCompanionForm: React.FC = () => {
             onChange={handleChange}
           />
         );
-      case 2:
+      case 3:
         return (
           <Instructions
             formData={formData}

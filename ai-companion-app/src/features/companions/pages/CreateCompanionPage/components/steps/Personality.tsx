@@ -1,6 +1,6 @@
-import React, { useState, KeyboardEvent, ChangeEvent } from 'react';
+import React from 'react';
 import { CompanionFormData, CompanionValidationError } from '../../../../types/companion.types';
-import { Input } from '../../../../../../components/UI/Input';
+import { TraitCategorySection } from '../../../../components/PersonalityTraits/TraitCategorySection';
 
 interface PersonalityProps {
   formData: Pick<CompanionFormData, 'personalityTraits'>;
@@ -13,30 +13,15 @@ export const Personality: React.FC<PersonalityProps> = ({
   errors,
   onChange,
 }) => {
-  const [traitInput, setTraitInput] = useState('');
-
   const getError = (field: keyof CompanionFormData) =>
     errors.find((error) => error.field === field)?.message;
 
-  const handleAddTrait = () => {
-    if (traitInput.trim() && !formData.personalityTraits.includes(traitInput.trim())) {
-      onChange('personalityTraits', [...formData.personalityTraits, traitInput.trim()]);
-      setTraitInput('');
-    }
-  };
-
-  const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleAddTrait();
-    }
-  };
-
-  const handleRemoveTrait = (trait: string) => {
-    onChange(
-      'personalityTraits',
-      formData.personalityTraits.filter((t) => t !== trait)
-    );
+  const handleTraitToggle = (trait: string) => {
+    const currentTraits = formData.personalityTraits;
+    const newTraits = currentTraits.includes(trait)
+      ? currentTraits.filter((t) => t !== trait)
+      : [...currentTraits, trait];
+    onChange('personalityTraits', newTraits);
   };
 
   return (
@@ -44,52 +29,39 @@ export const Personality: React.FC<PersonalityProps> = ({
       <div>
         <h2 className="text-2xl font-bold mb-4">Personality Traits</h2>
         <p className="text-gray-600 mb-6">
-          Define your companion's personality by adding traits.
+          Select traits that define your companion's personality. Choose traits that complement each other to create a well-rounded character.
         </p>
       </div>
 
-      <div className="space-y-4">
-        <div className="flex gap-2">
-          <Input
-            label="Add Trait"
-            id="trait-input"
-            value={traitInput}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setTraitInput(e.target.value)}
-            onKeyPress={handleKeyPress}
-            placeholder="Enter a personality trait"
-            className="flex-1"
-          />
-          <button
-            type="button"
-            onClick={handleAddTrait}
-            className="mt-6 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          >
-            Add
-          </button>
+      {getError('personalityTraits') && (
+        <div className="p-3 bg-red-50 text-red-700 rounded-md mb-6">
+          {getError('personalityTraits')}
         </div>
+      )}
 
-        {getError('personalityTraits') && (
-          <p className="text-sm text-red-600">{getError('personalityTraits')}</p>
-        )}
+      <TraitCategorySection
+        selectedTraits={formData.personalityTraits}
+        onTraitToggle={handleTraitToggle}
+      />
 
-        <div className="flex flex-wrap gap-2 mt-4">
-          {formData.personalityTraits.map((trait) => (
-            <div
-              key={trait}
-              className="flex items-center gap-2 px-3 py-1 bg-gray-100 rounded-full"
-            >
-              <span>{trait}</span>
-              <button
-                type="button"
-                onClick={() => handleRemoveTrait(trait)}
-                className="text-gray-500 hover:text-red-500 focus:outline-none"
-              >
-                ×
-              </button>
-            </div>
-          ))}
+      {formData.personalityTraits.length > 0 && (
+        <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">
+            Selected Traits Summary
+          </h3>
+          <p className="text-gray-600">
+            Your companion will be{' '}
+            {formData.personalityTraits
+              .map((trait, index, array) => {
+                if (index === 0) return trait.toLowerCase();
+                if (index === array.length - 1) return `and ${trait.toLowerCase()}`;
+                return trait.toLowerCase();
+              })
+              .join(', ')}
+            .
+          </p>
         </div>
-      </div>
+      )}
     </div>
   );
 };

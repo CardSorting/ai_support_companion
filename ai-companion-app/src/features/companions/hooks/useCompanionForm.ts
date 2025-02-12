@@ -23,9 +23,10 @@ const INITIAL_FORM_DATA: CompanionFormData = {
 };
 
 const STEPS_FIELDS: Record<number, Array<keyof CompanionFormData>> = {
-  0: ['name', 'description'],
-  1: ['personalityTraits'],
-  2: ['instructions', 'model'],
+  0: [], // Template selection step (no validation required)
+  1: ['name', 'description'],
+  2: ['personalityTraits'],
+  3: ['instructions', 'model'],
 };
 
 export const useCompanionForm = (): UseCompanionForm => {
@@ -44,6 +45,11 @@ export const useCompanionForm = (): UseCompanionForm => {
   }, []);
 
   const validateCurrentStep = useCallback(() => {
+    // Skip validation for template selection step
+    if (currentStep === 0) {
+      return true;
+    }
+
     const currentFields = STEPS_FIELDS[currentStep];
     const stepData = Object.fromEntries(
       Object.entries(formData).filter(([key]) =>
@@ -61,7 +67,8 @@ export const useCompanionForm = (): UseCompanionForm => {
   }, [currentStep, formData]);
 
   const handleNextStep = useCallback(() => {
-    if (validateCurrentStep() && currentStep < Object.keys(STEPS_FIELDS).length - 1) {
+    // Allow proceeding from template step without validation
+    if (currentStep === 0 || (validateCurrentStep() && currentStep < Object.keys(STEPS_FIELDS).length - 1)) {
       setCurrentStep((prev) => prev + 1);
     }
   }, [currentStep, validateCurrentStep]);
