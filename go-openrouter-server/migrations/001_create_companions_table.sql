@@ -15,9 +15,21 @@ CREATE TABLE IF NOT EXISTS companions (
     model VARCHAR(255) NOT NULL,
     instructions TEXT NOT NULL,
     description TEXT,
+    image_url TEXT,
+    image_url_thumbnail TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    creator_id UUID,
+    creator_name TEXT,
+    visibility VARCHAR(20) DEFAULT 'public' CHECK (visibility IN ('public', 'private')),
+    category VARCHAR(50) NOT NULL
 );
+
+-- Create index for creator_id
+CREATE INDEX IF NOT EXISTS idx_companions_creator_id ON companions(creator_id);
+
+-- Add comment to explain creator_id
+COMMENT ON COLUMN companions.creator_id IS 'Identifier of the user who created this companion';
 
 -- Add updated_at trigger for companions table if it doesn't exist
 DO $$

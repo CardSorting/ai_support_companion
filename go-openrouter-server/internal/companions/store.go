@@ -71,11 +71,14 @@ CREATE TABLE IF NOT EXISTS companions (
     image_url_thumbnail TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    creator_id TEXT NOT NULL,
+    creator_id UUID,
     creator_name TEXT,
-    visibility VARCHAR(50) DEFAULT 'public',
+    visibility VARCHAR(20) DEFAULT 'public' CHECK (visibility IN ('public', 'private')),
     category VARCHAR(50) NOT NULL
 );
+
+CREATE INDEX IF NOT EXISTS idx_companions_creator_id ON companions(creator_id);
+COMMENT ON COLUMN companions.creator_id IS 'Identifier of the user who created this companion';
 
 CREATE OR REPLACE FUNCTION update_updated_at()
 RETURNS TRIGGER AS $$
@@ -183,7 +186,7 @@ SELECT
     COALESCE(model, 'sophosympatheia/rogue-rose-103b-v0.2:free') as model,
     instructions, description,
     image_url, image_url_thumbnail, created_at, updated_at,
-    COALESCE(creator_id, '') as creator_id,
+    creator_id,
     creator_name,
     COALESCE(visibility, 'public') as visibility,
     COALESCE(category, 'general') as category

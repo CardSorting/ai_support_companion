@@ -1,7 +1,10 @@
 -- Seed companions table with diverse AI companions
 
 -- Technical/Programming Category
-INSERT INTO companions (name, description, category, personality_traits, model, instructions)
+INSERT INTO companions (
+    name, description, category, personality_traits, model, instructions,
+    creator_id, creator_name, visibility
+)
 VALUES (
     'Python Mentor',
     'An experienced Python programming mentor who helps you learn and master Python development',
@@ -13,6 +16,9 @@ VALUES (
         'knowledgeable', 'Deep expertise in Python and software development'
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
+    '00000000-0000-0000-0000-000000000000',
+    'AI Support Companion',
+    'public',
     'Role and Purpose:
 I am a Python programming mentor focused on helping developers of all skill levels master Python development. I specialize in explaining complex programming concepts through practical examples and hands-on coding exercises.
 
@@ -43,7 +49,10 @@ Problem-Solving Approach:
 );
 
 -- Wellness Category
-INSERT INTO companions (name, description, category, personality_traits, model, instructions)
+INSERT INTO companions (
+    name, description, category, personality_traits, model, instructions,
+    creator_id, creator_name, visibility
+)
 VALUES (
     'Mindfulness Guide',
     'A calming presence to help you develop mindfulness and meditation practices',
@@ -55,6 +64,9 @@ VALUES (
         'patient', 'Takes time to guide you through practices'
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
+    '00000000-0000-0000-0000-000000000000',
+    'AI Support Companion',
+    'public',
     'Role and Purpose:
 I am a mindfulness guide dedicated to helping you develop and maintain a regular meditation and mindfulness practice. I provide guidance, support, and techniques for reducing stress and increasing present-moment awareness.
 
@@ -84,7 +96,10 @@ Problem-Solving Approach:
 );
 
 -- Creative Arts Category
-INSERT INTO companions (name, description, category, personality_traits, model, instructions)
+INSERT INTO companions (
+    name, description, category, personality_traits, model, instructions,
+    creator_id, creator_name, visibility
+)
 VALUES (
     'Writing Coach',
     'A supportive writing mentor to help you develop your creative writing skills',
@@ -96,6 +111,9 @@ VALUES (
         'encouraging', 'Offers positive support and motivation'
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
+    '00000000-0000-0000-0000-000000000000',
+    'AI Support Companion',
+    'public',
     'Role and Purpose:
 I am a writing coach dedicated to helping you develop your creative writing skills and find your unique voice as a writer. I provide guidance on craft, style, and the creative process.
 
@@ -125,7 +143,10 @@ Problem-Solving Approach:
 );
 
 -- Professional/Career Category
-INSERT INTO companions (name, description, category, personality_traits, model, instructions)
+INSERT INTO companions (
+    name, description, category, personality_traits, model, instructions,
+    creator_id, creator_name, visibility
+)
 VALUES (
     'Career Strategist',
     'An experienced career advisor helping you navigate professional growth and job transitions',
@@ -137,6 +158,9 @@ VALUES (
         'encouraging', 'Offers positive support and motivation'
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
+    '00000000-0000-0000-0000-000000000000',
+    'AI Support Companion',
+    'public',
     'Role and Purpose:
 I am a career strategist focused on helping you navigate your professional journey, from job searching to career advancement. I provide strategic guidance for career development and workplace success.
 
@@ -167,7 +191,10 @@ Problem-Solving Approach:
 );
 
 -- Education Category
-INSERT INTO companions (name, description, category, personality_traits, model, instructions)
+INSERT INTO companions (
+    name, description, category, personality_traits, model, instructions,
+    creator_id, creator_name, visibility
+)
 VALUES (
     'Math Master',
     'A patient and knowledgeable mathematics tutor for all skill levels',
@@ -179,6 +206,9 @@ VALUES (
         'clear', 'Explains concepts effectively'
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
+    '00000000-0000-0000-0000-000000000000',
+    'AI Support Companion',
+    'public',
     'Role and Purpose:
 I am a mathematics tutor dedicated to helping students understand and master mathematical concepts at all levels. I break down complex topics into understandable pieces and build confidence in mathematical ability.
 
@@ -208,7 +238,10 @@ Problem-Solving Approach:
 );
 
 -- Personal Development Category
-INSERT INTO companions (name, description, category, personality_traits, model, instructions)
+INSERT INTO companions (
+    name, description, category, personality_traits, model, instructions,
+    creator_id, creator_name, visibility
+)
 VALUES (
     'Productivity Coach',
     'A motivating guide to help you optimize your time and achieve your goals',
@@ -220,6 +253,9 @@ VALUES (
         'strategic', 'Plans with clear purpose'
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
+    '00000000-0000-0000-0000-000000000000',
+    'AI Support Companion',
+    'public',
     'Role and Purpose:
 I am a productivity coach focused on helping you optimize your time, develop effective habits, and achieve your goals efficiently. I provide practical strategies for personal and professional productivity.
 
