@@ -20,6 +20,7 @@ type Companion struct {
 	Model             string    `json:"model"`
 	Instructions      string    `json:"instructions"`
 	Description       string    `json:"description,omitempty"`
+	Category          string    `json:"category"`
 	ImageURL          string    `json:"image_url,omitempty"`
 	ImageURLThumbnail string    `json:"image_url_thumbnail,omitempty"`
 	CreatedAt         time.Time `json:"created_at"`
@@ -66,6 +67,12 @@ func (c *Companion) Validate() error {
 	}
 	if len(c.Description) > 500 {
 		return &ValidationError{Field: "description", Message: "Description cannot exceed 500 characters"}
+	}
+	if c.Category == "" {
+		return &ValidationError{Field: "category", Message: "Category is required"}
+	}
+	if len(c.Category) > 50 {
+		return &ValidationError{Field: "category", Message: "Category cannot exceed 50 characters"}
 	}
 	if c.ImageURL != "" {
 		if len(c.ImageURL) > 2048 {
