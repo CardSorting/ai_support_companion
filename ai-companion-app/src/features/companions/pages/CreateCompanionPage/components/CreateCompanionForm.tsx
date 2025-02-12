@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CompanionFormData } from '../../../types/companion.types';
 import { useCompanionForm } from '../../../hooks/useCompanionForm';
 import { useCompanionCreation } from '../../../hooks/useCompanionCreation';
 import { StepIndicator } from './StepIndicator';

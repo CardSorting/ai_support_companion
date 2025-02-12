@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Companion, CreateCompanionRequest } from '../types/companion.types';
+import { CreateCompanionRequest } from '../types/companion.types';
 import { companionApi } from '../api/companionApi';
 
 interface UseCompanionCreation {
@@ -19,7 +19,7 @@ export const useCompanionCreation = (): UseCompanionCreation => {
     setError(null);
 
     try {
-      const companion = await companionApi.createCompanion(data);
+      await companionApi.createCompanion(data);
       navigate('/companions');
     } catch (err) {
       setError(err instanceof Error ? err : new Error('Failed to create companion'));
