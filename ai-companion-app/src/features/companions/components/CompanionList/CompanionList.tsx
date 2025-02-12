@@ -51,11 +51,8 @@ export const CompanionList = memo(function CompanionList() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">Your Companions</h2>
-        <Link to="/companions/new">
-          <Button>Create Companion</Button>
-        </Link>
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-900">This is an array of public and personal companions</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -30,7 +30,6 @@ export function AuthenticatedLayout() {
             <nav className="flex gap-6">
               <NavLink to="/chat">Chat</NavLink>
               <NavLink to="/companions">Companions</NavLink>
-              <NavLink to="/companions/new">Create Companion</NavLink>
             </nav>
           </div>
           <Button
