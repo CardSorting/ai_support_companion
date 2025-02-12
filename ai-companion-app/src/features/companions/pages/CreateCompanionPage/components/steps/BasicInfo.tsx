@@ -1,9 +1,10 @@
 import React, { ChangeEvent } from 'react';
 import { CompanionFormData, CompanionValidationError } from '../../../../types/companion.types';
 import { Input } from '../../../../../../components/UI/Input';
+import { ImageUpload } from '../../../../../../components/UI/ImageUpload';
 
 interface BasicInfoProps {
-  formData: Pick<CompanionFormData, 'name' | 'description'>;
+  formData: Pick<CompanionFormData, 'name' | 'description' | 'imageUrl' | 'imageUrlThumbnail'>;
   errors: CompanionValidationError[];
   onChange: (field: keyof CompanionFormData, value: string) => void;
 }
@@ -31,7 +32,24 @@ export const BasicInfo: React.FC<BasicInfoProps> = ({
         </p>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Profile Image
+          </label>
+          <ImageUpload
+            onImageUpload={(imageUrl, thumbnailUrl) => {
+              onChange('imageUrl', imageUrl);
+              onChange('imageUrlThumbnail', thumbnailUrl);
+            }}
+            defaultImage={formData.imageUrl}
+            className="max-w-md"
+          />
+          {getError('imageUrl') && (
+            <p className="mt-1 text-sm text-red-600">{getError('imageUrl')}</p>
+          )}
+        </div>
+
         <Input
           label="Name"
           id="name"

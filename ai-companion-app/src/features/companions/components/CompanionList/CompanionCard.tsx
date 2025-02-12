@@ -11,7 +11,14 @@ export const CompanionCard = memo(function CompanionCard({
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start mb-4">
-        <div>
+        <div className="flex items-start gap-4">
+          <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+            <img
+              src={companion.imageUrl || '/placeholder-companion.png'}
+              alt={companion.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
           <h3 className="text-lg font-semibold text-gray-900">{companion.name}</h3>
           <p className="text-sm text-gray-500 mt-1">{companion.model}</p>
         </div>

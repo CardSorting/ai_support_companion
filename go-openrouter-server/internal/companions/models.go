@@ -2,8 +2,15 @@ package companions
 
 import (
 	"encoding/json"
+	"net/url"
 	"time"
 )
+
+// isValidURL checks if a string is a valid URL
+func isValidURL(str string) bool {
+	u, err := url.Parse(str)
+	return err == nil && u.Scheme != "" && u.Host != ""
+}
 
 // Companion represents an AI companion with specific traits and personality
 type Companion struct {
@@ -13,6 +20,8 @@ type Companion struct {
 	Model             string    `json:"model"`
 	Instructions      string    `json:"instructions"`
 	Description       string    `json:"description,omitempty"`
+	ImageURL          string    `json:"image_url,omitempty"`
+	ImageURLThumbnail string    `json:"image_url_thumbnail,omitempty"`
 	CreatedAt         time.Time `json:"created_at"`
 	UpdatedAt         time.Time `json:"updated_at"`
 }
@@ -60,6 +69,22 @@ func (c *Companion) Validate() error {
 	}
 	if len(c.Description) > 500 {
 		return &ValidationError{Field: "description", Message: "Description cannot exceed 500 characters"}
+	}
+	if c.ImageURL != "" {
+		if len(c.ImageURL) > 2048 {
+			return &ValidationError{Field: "image_url", Message: "Image URL cannot exceed 2048 characters"}
+		}
+		if !isValidURL(c.ImageURL) {
+			return &ValidationError{Field: "image_url", Message: "Invalid image URL format"}
+		}
+	}
+	if c.ImageURLThumbnail != "" {
+		if len(c.ImageURLThumbnail) > 2048 {
+			return &ValidationError{Field: "image_url_thumbnail", Message: "Thumbnail URL cannot exceed 2048 characters"}
+		}
+		if !isValidURL(c.ImageURLThumbnail) {
+			return &ValidationError{Field: "image_url_thumbnail", Message: "Invalid thumbnail URL format"}
+		}
 	}
 	return nil
 }

@@ -5,6 +5,8 @@ export interface Companion {
   model: string;
   instructions: string;
   description?: string;
+  imageUrl?: string;
+  imageUrlThumbnail?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -15,6 +17,8 @@ export interface CompanionFormData {
   model?: string;
   instructions: string;
   description?: string;
+  imageUrl?: string;
+  imageUrlThumbnail?: string;
 }
 
 export type CreateCompanionRequest = Omit<CompanionFormData, 'id'>;
