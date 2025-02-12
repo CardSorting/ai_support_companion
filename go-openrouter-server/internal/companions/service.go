@@ -65,12 +65,14 @@ type CreateCompanionRequest struct {
 
 // ToCompanion converts the request to a Companion entity with user information
 func (r *CreateCompanionRequest) ToCompanion(userID string, userName string) *Companion {
-	if r.Model == "" {
-		r.Model = "sophosympatheia/rogue-rose-103b-v0.2:free" // Default model
+	model := r.Model
+	if model == "" {
+		model = "sophosympatheia/rogue-rose-103b-v0.2:free" // Default model
 	}
 
-	if r.Visibility == "" {
-		r.Visibility = "public" // Default visibility
+	visibility := r.Visibility
+	if visibility == "" {
+		visibility = "public" // Default visibility
 	}
 
 	var description *string
@@ -84,17 +86,20 @@ func (r *CreateCompanionRequest) ToCompanion(userID string, userName string) *Co
 		creatorName = &userName
 	}
 
+	creatorID := userID
+	category := r.Category
+
 	return &Companion{
 		ID:                uuid.New().String(),
 		Name:              r.Name,
 		PersonalityTraits: r.PersonalityTraits,
 		Instructions:      r.Instructions,
 		Description:       description,
-		Model:             r.Model,
-		CreatorID:         userID,
+		Model:             &model,
+		CreatorID:         &creatorID,
 		CreatorName:       creatorName,
-		Visibility:        r.Visibility,
-		Category:          r.Category,
+		Visibility:        &visibility,
+		Category:          &category,
 	}
 }
 
@@ -117,18 +122,22 @@ func (r *UpdateCompanionRequest) ToCompanion(id string) *Companion {
 		description = &desc
 	}
 
-	if r.Visibility == "" {
-		r.Visibility = "public"
+	visibility := r.Visibility
+	if visibility == "" {
+		visibility = "public"
 	}
+
+	model := r.Model
+	category := r.Category
 
 	return &Companion{
 		ID:                id,
 		Name:              r.Name,
 		PersonalityTraits: r.PersonalityTraits,
-		Model:             r.Model,
+		Model:             &model,
 		Instructions:      r.Instructions,
 		Description:       description,
-		Category:          r.Category,
-		Visibility:        r.Visibility,
+		Category:          &category,
+		Visibility:        &visibility,
 	}
 }

@@ -179,9 +179,14 @@ WHERE id = $1`
 func (s *PostgresStore) List(ctx context.Context) ([]*Companion, error) {
 	query := `
 SELECT 
-    id, name, personality_traits, model, instructions, description,
+    id, name, personality_traits,
+    COALESCE(model, 'sophosympatheia/rogue-rose-103b-v0.2:free') as model,
+    instructions, description,
     image_url, image_url_thumbnail, created_at, updated_at,
-    creator_id, creator_name, visibility, category
+    COALESCE(creator_id, '') as creator_id,
+    creator_name,
+    COALESCE(visibility, 'public') as visibility,
+    COALESCE(category, 'general') as category
 FROM companions
 ORDER BY created_at DESC`
 
