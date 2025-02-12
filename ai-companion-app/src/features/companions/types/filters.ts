@@ -1,14 +1,16 @@
-import { Companion } from './companion.types';
+import { Companion, CompanionVisibility } from './companion.types';
 
 export type SortField = 'name' | 'createdAt';
 export type SortOrder = 'asc' | 'desc';
 
 export interface FilterState {
   categories: string[];
-  page: number;
-  pageSize: number;
   sortBy: SortField;
   sortOrder: SortOrder;
+  page: number;
+  pageSize: number;
+  creatorId?: string;
+  visibility?: CompanionVisibility;
 }
 
 export interface PaginationState {

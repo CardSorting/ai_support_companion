@@ -8,8 +8,14 @@ import { SortControls } from '../SortControls/SortControls';
 import { PaginationControls } from '../PaginationControls/PaginationControls';
 import { ResetFilters } from '../ResetFilters/ResetFilters';
 import { useFiltersContext } from '../../context/FiltersContext';
+import { CompanionVisibility } from '../../types/companion.types';
 
-export const CompanionList = memo(function CompanionList() {
+interface CompanionListProps {
+  creatorId?: string;
+  visibility?: CompanionVisibility;
+}
+
+export const CompanionList = memo(function CompanionList({ creatorId, visibility }: CompanionListProps) {
   const {
     filters,
     toggleCategory,
@@ -25,7 +31,13 @@ export const CompanionList = memo(function CompanionList() {
     deleteInProgress,
     handleEdit,
     handleDelete
-  } = useCompanionList(filters);
+  } = useCompanionList({
+    filters: {
+      ...filters,
+      ...(creatorId ? { creatorId } : {}),
+      visibility: visibility ?? (creatorId ? undefined : 'public')
+    }
+  });
 
   if (isLoading) {
     return (
@@ -71,10 +83,7 @@ export const CompanionList = memo(function CompanionList() {
 
       <div className="flex-1 pl-8">
         <div className="flex justify-between items-center mb-6">
-          <div className="flex items-center">
-            <h2 className="text-2xl font-bold text-gray-900">AI Companions</h2>
-            <ResetFilters />
-          </div>
+          <ResetFilters />
           <SortControls
             sortBy={filters.sortBy}
             sortOrder={filters.sortOrder}

@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { CompanionCardProps } from './CompanionCard.types';
 import { CompanionCardActions } from '../CompanionList/CompanionCardActions';
+import { useCurrentUser } from '../../../../hooks/useCurrentUser';
 
 export const CompanionCard = memo(function CompanionCard({ 
   companion,
@@ -8,24 +9,36 @@ export const CompanionCard = memo(function CompanionCard({
   onDelete,
   isDeleting
 }: CompanionCardProps) {
+  const { user } = useCurrentUser();
+  const isCreator = user?.id === companion.creatorId;
+
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start mb-4">
         <div className="flex items-start gap-4">
           <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
             <img
-              src={companion.imageUrl || '/placeholder-companion.png'}
+              src={companion.imageUrl || '/placeholder-companion.svg'}
               alt={companion.name}
               className="w-full h-full object-cover"
             />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900">{companion.name}</h3>
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900">{companion.name}</h3>
+            <div className="flex items-center gap-2 text-sm text-gray-500">
+              <span>{companion.visibility === 'public' ? 'Public' : 'Private'}</span>
+              <span>•</span>
+              <span>By {companion.creatorName || 'Unknown'}</span>
+            </div>
+          </div>
         </div>
-        <CompanionCardActions
-          onEdit={() => onEdit(companion.id)}
-          onDelete={async () => await onDelete(companion.id)}
-          isDeleting={isDeleting}
-        />
+        {isCreator && (
+          <CompanionCardActions
+            onEdit={() => onEdit(companion.id)}
+            onDelete={async () => await onDelete(companion.id)}
+            isDeleting={isDeleting}
+          />
+        )}
       </div>
 
       {companion.description && (

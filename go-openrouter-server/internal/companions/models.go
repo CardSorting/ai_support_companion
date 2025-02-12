@@ -14,17 +14,20 @@ func isValidURL(str string) bool {
 
 // Companion represents an AI companion with specific traits and personality
 type Companion struct {
-	ID                string    `json:"id"`
-	Name              string    `json:"name"`
-	PersonalityTraits []string  `json:"personality_traits"`
-	Model             string    `json:"model"`
-	Instructions      string    `json:"instructions"`
-	Description       string    `json:"description,omitempty"`
-	Category          string    `json:"category"`
-	ImageURL          string    `json:"image_url,omitempty"`
-	ImageURLThumbnail string    `json:"image_url_thumbnail,omitempty"`
-	CreatedAt         time.Time `json:"created_at"`
-	UpdatedAt         time.Time `json:"updated_at"`
+	ID                string    `json:"id" db:"id"`
+	Name              string    `json:"name" db:"name"`
+	PersonalityTraits []string  `json:"personalityTraits" db:"personality_traits"`
+	Instructions      string    `json:"instructions" db:"instructions"`
+	Description       *string   `json:"description,omitempty" db:"description"`
+	ImageURL          *string   `json:"imageUrl,omitempty" db:"image_url"`
+	ImageURLThumbnail *string   `json:"imageUrlThumbnail,omitempty" db:"image_url_thumbnail"`
+	CreatedAt         time.Time `json:"createdAt" db:"created_at"`
+	UpdatedAt         time.Time `json:"updatedAt" db:"updated_at"`
+	CreatorID         string    `json:"creatorId" db:"creator_id"`
+	CreatorName       *string   `json:"creatorName,omitempty" db:"creator_name"`
+	Visibility        string    `json:"visibility" db:"visibility"`
+	Category          string    `json:"category" db:"category"`
+	Model             string    `json:"model" db:"model"`
 }
 
 // PersonalityTraitsToJSON converts personality traits to JSON string for storage
@@ -65,7 +68,7 @@ func (c *Companion) Validate() error {
 	if len(c.Instructions) > 2000 {
 		return &ValidationError{Field: "instructions", Message: "Instructions cannot exceed 2000 characters"}
 	}
-	if len(c.Description) > 500 {
+	if c.Description != nil && len(*c.Description) > 500 {
 		return &ValidationError{Field: "description", Message: "Description cannot exceed 500 characters"}
 	}
 	if c.Category == "" {
@@ -74,21 +77,24 @@ func (c *Companion) Validate() error {
 	if len(c.Category) > 50 {
 		return &ValidationError{Field: "category", Message: "Category cannot exceed 50 characters"}
 	}
-	if c.ImageURL != "" {
-		if len(c.ImageURL) > 2048 {
+	if c.ImageURL != nil {
+		if len(*c.ImageURL) > 2048 {
 			return &ValidationError{Field: "image_url", Message: "Image URL cannot exceed 2048 characters"}
 		}
-		if !isValidURL(c.ImageURL) {
+		if !isValidURL(*c.ImageURL) {
 			return &ValidationError{Field: "image_url", Message: "Invalid image URL format"}
 		}
 	}
-	if c.ImageURLThumbnail != "" {
-		if len(c.ImageURLThumbnail) > 2048 {
+	if c.ImageURLThumbnail != nil {
+		if len(*c.ImageURLThumbnail) > 2048 {
 			return &ValidationError{Field: "image_url_thumbnail", Message: "Thumbnail URL cannot exceed 2048 characters"}
 		}
-		if !isValidURL(c.ImageURLThumbnail) {
+		if !isValidURL(*c.ImageURLThumbnail) {
 			return &ValidationError{Field: "image_url_thumbnail", Message: "Invalid thumbnail URL format"}
 		}
+	}
+	if c.Model == "" {
+		return &ValidationError{Field: "model", Message: "Model is required"}
 	}
 	return nil
 }

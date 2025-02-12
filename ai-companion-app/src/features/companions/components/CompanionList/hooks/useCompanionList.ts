@@ -4,7 +4,12 @@ import { Companion } from '../../../types/companion.types';
 import { FilterState, PaginationState } from '../../../types/filters';
 import { companionService } from '../../../services/companionService';
 
-export function useCompanionList(filters: FilterState) {
+interface UseCompanionListOptions {
+  filters: FilterState;
+  creatorId?: string;
+}
+
+export function useCompanionList({ filters, creatorId }: UseCompanionListOptions) {
   const navigate = useNavigate();
   const [companions, setCompanions] = useState<Companion[]>([]);
   const [pagination, setPagination] = useState<PaginationState>({
@@ -21,7 +26,10 @@ export function useCompanionList(filters: FilterState) {
     try {
       setIsLoading(true);
       setError(null);
-      const result = await companionService.listCompanions(filters);
+      const result = await companionService.listCompanions({
+        ...filters,
+        creatorId
+      });
       setCompanions(result.companions);
       setPagination(result.pagination);
     } catch (err) {
@@ -31,7 +39,7 @@ export function useCompanionList(filters: FilterState) {
     } finally {
       setIsLoading(false);
     }
-  }, [filters]);
+  }, [filters, creatorId]);
 
   const handleEdit = useCallback((id: string) => {
     navigate(`/companions/${id}/edit`);

@@ -37,7 +37,10 @@ func (h *companionHandlers) handleCreateCompanion() http.HandlerFunc {
 			return
 		}
 
-		companion := req.ToCompanion()
+		user := r.Context().Value("user").(map[string]interface{})
+		userID := user["id"].(string)
+		userName := user["name"].(string)
+		companion := req.ToCompanion(userID, userName)
 		if err := h.service.CreateCompanion(r.Context(), companion); err != nil {
 			if _, ok := err.(*companions.ValidationError); ok {
 				http.Error(w, err.Error(), http.StatusBadRequest)

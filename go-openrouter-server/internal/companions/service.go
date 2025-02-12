@@ -3,6 +3,8 @@ package companions
 import (
 	"context"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 // Service provides business logic for managing companions
@@ -57,20 +59,42 @@ type CreateCompanionRequest struct {
 	Model             string   `json:"model,omitempty"` // If empty, will use default model
 	Instructions      string   `json:"instructions"`
 	Description       string   `json:"description,omitempty"`
+	Category          string   `json:"category"`
+	Visibility        string   `json:"visibility,omitempty"`
 }
 
-// ToCompanion converts the request to a Companion entity
-func (r *CreateCompanionRequest) ToCompanion() *Companion {
+// ToCompanion converts the request to a Companion entity with user information
+func (r *CreateCompanionRequest) ToCompanion(userID string, userName string) *Companion {
 	if r.Model == "" {
 		r.Model = "sophosympatheia/rogue-rose-103b-v0.2:free" // Default model
 	}
 
+	if r.Visibility == "" {
+		r.Visibility = "public" // Default visibility
+	}
+
+	var description *string
+	if r.Description != "" {
+		desc := r.Description
+		description = &desc
+	}
+
+	var creatorName *string
+	if userName != "" {
+		creatorName = &userName
+	}
+
 	return &Companion{
+		ID:                uuid.New().String(),
 		Name:              r.Name,
 		PersonalityTraits: r.PersonalityTraits,
-		Model:             r.Model,
 		Instructions:      r.Instructions,
-		Description:       r.Description,
+		Description:       description,
+		Model:             r.Model,
+		CreatorID:         userID,
+		CreatorName:       creatorName,
+		Visibility:        r.Visibility,
+		Category:          r.Category,
 	}
 }
 
@@ -81,16 +105,30 @@ type UpdateCompanionRequest struct {
 	Model             string   `json:"model"`
 	Instructions      string   `json:"instructions"`
 	Description       string   `json:"description,omitempty"`
+	Category          string   `json:"category"`
+	Visibility        string   `json:"visibility,omitempty"`
 }
 
 // ToCompanion converts the request to a Companion entity
 func (r *UpdateCompanionRequest) ToCompanion(id string) *Companion {
+	var description *string
+	if r.Description != "" {
+		desc := r.Description
+		description = &desc
+	}
+
+	if r.Visibility == "" {
+		r.Visibility = "public"
+	}
+
 	return &Companion{
 		ID:                id,
 		Name:              r.Name,
 		PersonalityTraits: r.PersonalityTraits,
 		Model:             r.Model,
 		Instructions:      r.Instructions,
-		Description:       r.Description,
+		Description:       description,
+		Category:          r.Category,
+		Visibility:        r.Visibility,
 	}
 }

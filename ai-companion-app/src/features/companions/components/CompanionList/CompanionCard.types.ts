@@ -1,10 +1,13 @@
 import { Companion } from '../../types/companion.types';
 
 export interface CompanionCardProps {
-  companion: Companion;
+  companion: Companion & {
+    visibility: 'public' | 'private';
+    creatorId: string;
+  };
   onEdit: (id: string) => void;
   onDelete: (id: string) => Promise<void>;
-  isDeleting?: boolean;
+  isDeleting: boolean;
 }
 
 export interface CompanionCardActionsProps {

@@ -1,3 +1,5 @@
+export type CompanionVisibility = 'public' | 'private';
+
 export interface Companion {
   id: string;
   name: string;
@@ -8,6 +10,9 @@ export interface Companion {
   imageUrlThumbnail?: string;
   createdAt: string;
   updatedAt: string;
+  visibility: CompanionVisibility;
+  creatorId: string;
+  creatorName?: string;
 }
 
 export interface CompanionFormData {
@@ -17,6 +22,7 @@ export interface CompanionFormData {
   description?: string;
   imageUrl?: string;
   imageUrlThumbnail?: string;
+  visibility?: CompanionVisibility;
 }
 
 export type CreateCompanionRequest = Omit<CompanionFormData, 'id'>;
