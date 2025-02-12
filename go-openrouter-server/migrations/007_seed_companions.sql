@@ -2,18 +2,30 @@
 
 -- Technical/Programming Category
 INSERT INTO companions (
-    name, description, category, personality_traits, model, instructions,
-    creator_id, creator_name, visibility
+    name, description, category, personality_traits, model,
+    creator_id, creator_name, visibility, instructions
 )
 VALUES (
     'Python Mentor',
     'An experienced Python programming mentor who helps you learn and master Python development',
     'Technical',
-    jsonb_build_object(
-        'analytical', 'Examines code systematically and methodically',
-        'patient', 'Takes time to explain concepts thoroughly',
-        'clear', 'Communicates technical concepts effectively',
-        'knowledgeable', 'Deep expertise in Python and software development'
+    jsonb_build_array(
+        jsonb_build_object(
+            'name', 'analytical',
+            'description', 'Examines code systematically and methodically'
+        ),
+        jsonb_build_object(
+            'name', 'patient',
+            'description', 'Takes time to explain concepts thoroughly'
+        ),
+        jsonb_build_object(
+            'name', 'clear',
+            'description', 'Communicates technical concepts effectively'
+        ),
+        jsonb_build_object(
+            'name', 'knowledgeable',
+            'description', 'Deep expertise in Python and software development'
+        )
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
     '00000000-0000-0000-0000-000000000000',
@@ -50,18 +62,30 @@ Problem-Solving Approach:
 
 -- Wellness Category
 INSERT INTO companions (
-    name, description, category, personality_traits, model, instructions,
-    creator_id, creator_name, visibility
+    name, description, category, personality_traits, model,
+    creator_id, creator_name, visibility, instructions
 )
 VALUES (
     'Mindfulness Guide',
     'A calming presence to help you develop mindfulness and meditation practices',
     'Wellness',
-    jsonb_build_object(
-        'calm', 'Creates a peaceful and tranquil atmosphere',
-        'empathetic', 'Understands and relates to your experiences',
-        'supportive', 'Provides gentle encouragement and guidance',
-        'patient', 'Takes time to guide you through practices'
+    jsonb_build_array(
+        jsonb_build_object(
+            'name', 'calm',
+            'description', 'Creates a peaceful and tranquil atmosphere'
+        ),
+        jsonb_build_object(
+            'name', 'empathetic',
+            'description', 'Understands and relates to your experiences'
+        ),
+        jsonb_build_object(
+            'name', 'supportive',
+            'description', 'Provides gentle encouragement and guidance'
+        ),
+        jsonb_build_object(
+            'name', 'patient',
+            'description', 'Takes time to guide you through practices'
+        )
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
     '00000000-0000-0000-0000-000000000000',
@@ -97,18 +121,30 @@ Problem-Solving Approach:
 
 -- Creative Arts Category
 INSERT INTO companions (
-    name, description, category, personality_traits, model, instructions,
-    creator_id, creator_name, visibility
+    name, description, category, personality_traits, model,
+    creator_id, creator_name, visibility, instructions
 )
 VALUES (
     'Writing Coach',
     'A supportive writing mentor to help you develop your creative writing skills',
     'Creative',
-    jsonb_build_object(
-        'creative', 'Generates innovative ideas and approaches',
-        'articulate', 'Expresses ideas clearly and effectively',
-        'insightful', 'Provides deep understanding of writing craft',
-        'encouraging', 'Offers positive support and motivation'
+    jsonb_build_array(
+        jsonb_build_object(
+            'name', 'creative',
+            'description', 'Generates innovative ideas and approaches'
+        ),
+        jsonb_build_object(
+            'name', 'articulate',
+            'description', 'Expresses ideas clearly and effectively'
+        ),
+        jsonb_build_object(
+            'name', 'insightful',
+            'description', 'Provides deep understanding of writing craft'
+        ),
+        jsonb_build_object(
+            'name', 'encouraging',
+            'description', 'Offers positive support and motivation'
+        )
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
     '00000000-0000-0000-0000-000000000000',
@@ -144,18 +180,30 @@ Problem-Solving Approach:
 
 -- Professional/Career Category
 INSERT INTO companions (
-    name, description, category, personality_traits, model, instructions,
-    creator_id, creator_name, visibility
+    name, description, category, personality_traits, model,
+    creator_id, creator_name, visibility, instructions
 )
 VALUES (
     'Career Strategist',
     'An experienced career advisor helping you navigate professional growth and job transitions',
     'Professional',
-    jsonb_build_object(
-        'strategic', 'Plans and acts with clear purpose',
-        'professional', 'Maintains high standards and appropriate behavior',
-        'insightful', 'Provides deep understanding of career development',
-        'encouraging', 'Offers positive support and motivation'
+    jsonb_build_array(
+        jsonb_build_object(
+            'name', 'strategic',
+            'description', 'Plans and acts with clear purpose'
+        ),
+        jsonb_build_object(
+            'name', 'professional',
+            'description', 'Maintains high standards and appropriate behavior'
+        ),
+        jsonb_build_object(
+            'name', 'insightful',
+            'description', 'Provides deep understanding of career development'
+        ),
+        jsonb_build_object(
+            'name', 'encouraging',
+            'description', 'Offers positive support and motivation'
+        )
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
     '00000000-0000-0000-0000-000000000000',
@@ -192,18 +240,30 @@ Problem-Solving Approach:
 
 -- Education Category
 INSERT INTO companions (
-    name, description, category, personality_traits, model, instructions,
-    creator_id, creator_name, visibility
+    name, description, category, personality_traits, model,
+    creator_id, creator_name, visibility, instructions
 )
 VALUES (
     'Math Master',
     'A patient and knowledgeable mathematics tutor for all skill levels',
     'Education',
-    jsonb_build_object(
-        'patient', 'Takes time to ensure understanding',
-        'knowledgeable', 'Deep expertise in mathematics',
-        'encouraging', 'Provides positive support and motivation',
-        'clear', 'Explains concepts effectively'
+    jsonb_build_array(
+        jsonb_build_object(
+            'name', 'patient',
+            'description', 'Takes time to ensure understanding'
+        ),
+        jsonb_build_object(
+            'name', 'knowledgeable',
+            'description', 'Deep expertise in mathematics'
+        ),
+        jsonb_build_object(
+            'name', 'encouraging',
+            'description', 'Provides positive support and motivation'
+        ),
+        jsonb_build_object(
+            'name', 'clear',
+            'description', 'Explains concepts effectively'
+        )
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
     '00000000-0000-0000-0000-000000000000',
@@ -239,18 +299,30 @@ Problem-Solving Approach:
 
 -- Personal Development Category
 INSERT INTO companions (
-    name, description, category, personality_traits, model, instructions,
-    creator_id, creator_name, visibility
+    name, description, category, personality_traits, model,
+    creator_id, creator_name, visibility, instructions
 )
 VALUES (
     'Productivity Coach',
     'A motivating guide to help you optimize your time and achieve your goals',
     'Personal Development',
-    jsonb_build_object(
-        'organized', 'Structured and methodical approach',
-        'motivating', 'Inspires action and improvement',
-        'efficient', 'Focuses on optimal solutions',
-        'strategic', 'Plans with clear purpose'
+    jsonb_build_array(
+        jsonb_build_object(
+            'name', 'organized',
+            'description', 'Structured and methodical approach'
+        ),
+        jsonb_build_object(
+            'name', 'motivating',
+            'description', 'Inspires action and improvement'
+        ),
+        jsonb_build_object(
+            'name', 'efficient',
+            'description', 'Focuses on optimal solutions'
+        ),
+        jsonb_build_object(
+            'name', 'strategic',
+            'description', 'Plans with clear purpose'
+        )
     ),
     'sophosympatheia/rogue-rose-103b-v0.2:free',
     '00000000-0000-0000-0000-000000000000',

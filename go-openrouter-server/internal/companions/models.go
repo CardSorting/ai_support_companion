@@ -12,22 +12,28 @@ func isValidURL(str string) bool {
 	return err == nil && u.Scheme != "" && u.Host != ""
 }
 
+// PersonalityTrait represents a single personality trait with a name and description
+type PersonalityTrait struct {
+	Name        string `json:"name"`
+	Description string `json:"description"`
+}
+
 // Companion represents an AI companion with specific traits and personality
 type Companion struct {
-	ID                string    `json:"id" db:"id"`
-	Name              string    `json:"name" db:"name"`
-	PersonalityTraits []string  `json:"personalityTraits" db:"personality_traits"`
-	Instructions      string    `json:"instructions" db:"instructions"`
-	Description       *string   `json:"description,omitempty" db:"description"`
-	ImageURL          *string   `json:"imageUrl,omitempty" db:"image_url"`
-	ImageURLThumbnail *string   `json:"imageUrlThumbnail,omitempty" db:"image_url_thumbnail"`
-	CreatedAt         time.Time `json:"createdAt" db:"created_at"`
-	UpdatedAt         time.Time `json:"updatedAt" db:"updated_at"`
-	CreatorID         *string   `json:"creatorId,omitempty" db:"creator_id"`
-	CreatorName       *string   `json:"creatorName,omitempty" db:"creator_name"`
-	Visibility        *string   `json:"visibility,omitempty" db:"visibility"`
-	Category          *string   `json:"category,omitempty" db:"category"`
-	Model             *string   `json:"model,omitempty" db:"model"`
+	ID                string             `json:"id" db:"id"`
+	Name              string             `json:"name" db:"name"`
+	PersonalityTraits []PersonalityTrait `json:"personalityTraits" db:"personality_traits"`
+	Instructions      string             `json:"instructions" db:"instructions"`
+	Description       *string            `json:"description,omitempty" db:"description"`
+	ImageURL          *string            `json:"imageUrl,omitempty" db:"image_url"`
+	ImageURLThumbnail *string            `json:"imageUrlThumbnail,omitempty" db:"image_url_thumbnail"`
+	CreatedAt         time.Time          `json:"createdAt" db:"created_at"`
+	UpdatedAt         time.Time          `json:"updatedAt" db:"updated_at"`
+	CreatorID         *string            `json:"creatorId,omitempty" db:"creator_id"`
+	CreatorName       *string            `json:"creatorName,omitempty" db:"creator_name"`
+	Visibility        *string            `json:"visibility,omitempty" db:"visibility"`
+	Category          *string            `json:"category,omitempty" db:"category"`
+	Model             *string            `json:"model,omitempty" db:"model"`
 }
 
 // PersonalityTraitsToJSON converts personality traits to JSON string for storage

@@ -54,13 +54,13 @@ func (s *Service) Close() {
 
 // CreateCompanionRequest represents the request to create a new companion
 type CreateCompanionRequest struct {
-	Name              string   `json:"name"`
-	PersonalityTraits []string `json:"personality_traits"`
-	Model             string   `json:"model,omitempty"` // If empty, will use default model
-	Instructions      string   `json:"instructions"`
-	Description       string   `json:"description,omitempty"`
-	Category          string   `json:"category"`
-	Visibility        string   `json:"visibility,omitempty"`
+	Name              string             `json:"name"`
+	PersonalityTraits []PersonalityTrait `json:"personality_traits"`
+	Model             string             `json:"model,omitempty"` // If empty, will use default model
+	Instructions      string             `json:"instructions"`
+	Description       string             `json:"description,omitempty"`
+	Category          string             `json:"category"`
+	Visibility        string             `json:"visibility,omitempty"`
 }
 
 // ToCompanion converts the request to a Companion entity with user information
@@ -105,13 +105,13 @@ func (r *CreateCompanionRequest) ToCompanion(userID string, userName string) *Co
 
 // UpdateCompanionRequest represents the request to update an existing companion
 type UpdateCompanionRequest struct {
-	Name              string   `json:"name"`
-	PersonalityTraits []string `json:"personality_traits"`
-	Model             string   `json:"model"`
-	Instructions      string   `json:"instructions"`
-	Description       string   `json:"description,omitempty"`
-	Category          string   `json:"category"`
-	Visibility        string   `json:"visibility,omitempty"`
+	Name              string             `json:"name"`
+	PersonalityTraits []PersonalityTrait `json:"personality_traits"`
+	Model             string             `json:"model"`
+	Instructions      string             `json:"instructions"`
+	Description       string             `json:"description,omitempty"`
+	Category          string             `json:"category"`
+	Visibility        string             `json:"visibility,omitempty"`
 }
 
 // ToCompanion converts the request to a Companion entity
