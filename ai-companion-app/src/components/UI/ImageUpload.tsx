@@ -121,7 +121,7 @@ export function ImageUpload({ onImageUpload, defaultImage, defaultThumbnail, cla
   return (
     <div className={`${className} space-y-4`}>
       <div>
-        <h3 className="text-sm font-medium text-gray-700 mb-2">Main Image</h3>
+        <h3 className="text-sm font-medium text-gray-700 mb-2">Companion Card Image</h3>
         <div
           {...getMainImageRootProps()}
           className={`relative border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors
@@ -169,7 +169,7 @@ export function ImageUpload({ onImageUpload, defaultImage, defaultThumbnail, cla
       </div>
 
       <div>
-        <h3 className="text-sm font-medium text-gray-700 mb-2">Thumbnail (40x40)</h3>
+        <h3 className="text-sm font-medium text-gray-700 mb-2">Companion Profile Avatar (40x40)</h3>
         <div
           {...getThumbnailRootProps()}
           className={`relative border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors
